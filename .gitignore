@@ -1,0 +1,17 @@
+# Datos del servidor (mundo, jugadores)
+data/
+scripts/cmd.txt
+
+# Dependencias Node
+backend/node_modules/
+
+# Variables de entorno
+backend/.env
+.env
+
+# Logs
+*.log
+servidor.log
+
+# MySQL data
+mysql_data/

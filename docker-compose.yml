@@ -1,0 +1,44 @@
+services:
+  bedrock:
+    image: itzg/minecraft-bedrock-server
+    container_name: mc-bedrock
+    restart: unless-stopped
+    ports:
+      - "19132:19132/udp"
+      - "19133:19133/udp"
+      - "2222:2222"
+    environment:
+      EULA: "TRUE"
+      ENABLE_SSH: "true"
+      RCON_PASSWORD: "McRcon123!"
+      SERVER_NAME: "Mi Servidor MX"
+      GAMEMODE: "survival"
+      DIFFICULTY: "normal"
+      MAX_PLAYERS: "30"
+      LEVEL_NAME: "mundo"
+      ALLOW_CHEATS: "false"
+      ONLINE_MODE: "true"
+      VIEW_DISTANCE: "10"
+      TICK_DISTANCE: "4"
+    volumes:
+      - ./data:/data
+      - ./scripts:/scripts
+    stdin_open: true
+    tty: true
+
+  mysql:
+    image: mysql:8.0
+    container_name: mc-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "RootPass123!"
+      MYSQL_DATABASE: "minecraft"
+      MYSQL_USER: "mcuser"
+      MYSQL_PASSWORD: "McPass456!"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+volumes:
+  mysql_data:
